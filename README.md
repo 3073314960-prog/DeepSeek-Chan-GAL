@@ -27,6 +27,21 @@ GAL 对话框**逐字显示**回复。
 
 ---
 
+## 🚀 快速运行（Quick Start）
+
+只需三步：
+
+1. **安装 JDK 21**（LTS，一次性）：<https://adoptium.net/>
+   （Windows 也可 `winget install EclipseAdoptium.Temurin.21.JDK`）
+2. **启动**：
+   - Windows：双击 **`run.bat`**
+   - macOS / Linux：`./run.sh`（或 `bash run.sh`）
+   - 首次运行会自动下载 Gradle（约 130MB），请耐心等待 1~2 分钟
+3. **填 API Key**：在应用内「设置」页粘贴 DeepSeek API Key
+   （或用环境变量 `DEEPSEEK_API_KEY`，见下方「API Key 配置」）
+
+---
+
 ## 截图（Screenshots）
 
 | 主界面 | GAL 模式 | 设置 | 表情 |
