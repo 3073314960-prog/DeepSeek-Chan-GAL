@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="io.github.deepseekchan.ui.GalViewController"
+            styleClass="gal-root">
+
+    <center>
+        <StackPane fx:id="galScene" styleClass="gal-scene">
+            <!-- 背景：当前由 CSS 渐变呈现；预留 ImageView 供后续自定义背景图使用 -->
+            <ImageView fx:id="backgroundImage" styleClass="background-image"
+                       fitWidth="4096" fitHeight="4096" preserveRatio="false"/>
+
+            <!-- 星光 / 泡泡装饰层（Phase 2 保持静态，后续接入动画） -->
+            <VBox fx:id="bubbleLayer" styleClass="bubble-layer" pickOnBounds="false"/>
+
+            <!-- 角色立绘锚点：光晕 + 立绘 -->
+            <StackPane styleClass="character-anchor">
+                <StackPane styleClass="character-halo"/>
+                <ImageView fx:id="characterImage" styleClass="character-image"
+                           preserveRatio="true" fitHeight="520"/>
+            </StackPane>
+        </StackPane>
+    </center>
+
+    <bottom>
+        <VBox styleClass="dialog-panel" spacing="10">
+            <HBox styleClass="dialog-header" spacing="10" alignment="CENTER_LEFT">
+                <Label text="DeepSeek" styleClass="character-name"/>
+                <Label text="🐳" styleClass="character-name-whale"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="modeLabel" text="GAL 模式" styleClass="mode-badge"/>
+            </HBox>
+
+            <ScrollPane styleClass="dialog-scroll" fitToWidth="true"
+                        hbarPolicy="NEVER" VBox.vgrow="ALWAYS">
+                <Label fx:id="dialogText" wrapText="true" styleClass="dialog-text"/>
+            </ScrollPane>
+
+            <HBox styleClass="input-row" spacing="10" alignment="CENTER_RIGHT">
+                <TextField fx:id="inputField" promptText="输入消息……"
+                           styleClass="chat-input" HBox.hgrow="ALWAYS"/>
+                <Button fx:id="sendButton" text="发送" styleClass="send-button"
+                        defaultButton="true" onAction="#onSend"/>
+            </HBox>
+        </VBox>
+    </bottom>
+
+</BorderPane>

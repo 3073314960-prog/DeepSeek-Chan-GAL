@@ -1,0 +1,138 @@
+/* ============================================================
+ * DeepSeek Chan GAL — GAL 主画面样式（gal.css）
+ * 深蓝海洋场景 + Q 版角色 + 玻璃对话框 + 蓝色光晕
+ * ============================================================ */
+
+.gal-root {
+    -fx-background-color: transparent;
+}
+
+/* ---- GAL 主场景（海洋渐变背景） ---- */
+.gal-scene {
+    -fx-background-color: linear-gradient(to bottom,
+        #0a1c44 0%,
+        #123067 42%,
+        #1b4a8f 76%,
+        #2c6fb8 100%);
+}
+
+.background-image {
+    -fx-opacity: 0;
+}
+
+.bubble-layer {
+    -fx-background-color: transparent;
+}
+
+/* ---- 角色锚点与光晕 ---- */
+.character-anchor {
+    -fx-alignment: bottom-center;
+    -fx-padding: 0 0 0 0;
+}
+
+.character-halo {
+    -fx-min-width: 320px;
+    -fx-min-height: 320px;
+    -fx-max-width: 320px;
+    -fx-max-height: 320px;
+    -fx-background-radius: 160px;
+    -fx-background-color: radial-gradient(center 50% 50%, radius 50%,
+        rgba(120, 180, 255, 0.28) 0%,
+        rgba(80, 140, 220, 0.12) 55%,
+        rgba(80, 140, 220, 0.0) 100%);
+}
+
+.character-image {
+    -fx-effect: dropshadow(gaussian, rgba(120, 180, 255, 0.30), 34, 0.15, 0, 8);
+}
+
+/* ---- GAL 对话框面板 ---- */
+.dialog-panel {
+    -fx-background-color: rgba(8, 20, 46, 0.82);
+    -fx-background-radius: 16 16 0 0;
+    -fx-border-color: rgba(110, 170, 255, 0.25);
+    -fx-border-width: 1 0 0 0;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 20, 0.2, 0, -4);
+    -fx-padding: 16 22 18 22;
+}
+
+.dialog-header {
+    -fx-padding: 0 0 2 0;
+}
+
+.character-name {
+    -fx-text-fill: #f5d97e;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-padding: 4 14 4 14;
+    -fx-background-color: rgba(46, 125, 209, 0.25);
+    -fx-background-radius: 14;
+    -fx-border-color: rgba(245, 217, 126, 0.35);
+    -fx-border-radius: 14;
+    -fx-border-width: 1;
+}
+
+.character-name-whale {
+    -fx-font-size: 16px;
+}
+
+.mode-badge {
+    -fx-text-fill: #9fc4f5;
+    -fx-font-size: 12px;
+    -fx-background-color: rgba(255, 255, 255, 0.08);
+    -fx-background-radius: 12;
+    -fx-padding: 4 14 4 14;
+    -fx-border-color: rgba(110, 170, 255, 0.2);
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+}
+
+/* ---- 对话框正文 ---- */
+.dialog-scroll {
+    -fx-background-color: transparent;
+    -fx-padding: 6 4 6 4;
+}
+
+.dialog-scroll .viewport {
+    -fx-background-color: transparent;
+}
+
+.dialog-text {
+    -fx-text-fill: #eaf3ff;
+    -fx-font-size: 16px;
+    -fx-line-spacing: 5px;
+}
+
+/* ---- 底部输入行 ---- */
+.chat-input {
+    -fx-background-color: rgba(255, 255, 255, 0.07);
+    -fx-background-radius: 14;
+    -fx-border-color: rgba(110, 170, 255, 0.25);
+    -fx-border-radius: 14;
+    -fx-border-width: 1;
+    -fx-text-fill: #ffffff;
+    -fx-prompt-text-fill: #7d9cc7;
+    -fx-padding: 12 16 12 16;
+    -fx-font-size: 14px;
+}
+
+.chat-input:focused {
+    -fx-border-color: #3b9be0;
+    -fx-effect: dropshadow(gaussian, rgba(60, 140, 255, 0.35), 10, 0.2, 0, 0);
+}
+
+.send-button {
+    -fx-background-color: linear-gradient(to right, #2e7dd1, #3b9be0);
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 14;
+    -fx-padding: 12 26 12 26;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(60, 140, 255, 0.4), 10, 0.2, 0, 2);
+}
+
+.send-button:hover {
+    -fx-background-color: linear-gradient(to right, #3b8fd9, #4aa8ec);
+    -fx-effect: dropshadow(gaussian, rgba(60, 140, 255, 0.6), 14, 0.25, 0, 2);
+}
