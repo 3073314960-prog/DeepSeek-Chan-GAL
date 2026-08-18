@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="io.github.deepseekchan.ui.SettingsController"
+      styleClass="settings-root" spacing="12" prefWidth="540">
+
+    <Label text="设置" styleClass="settings-title"/>
+
+    <ScrollPane fitToWidth="true" styleClass="settings-scroll" VBox.vgrow="ALWAYS">
+        <VBox spacing="14" styleClass="settings-form">
+
+            <!-- ===== DeepSeek API ===== -->
+            <Label text="DeepSeek API" styleClass="settings-section"/>
+
+            <VBox spacing="6">
+                <Label text="API Key" styleClass="settings-label"/>
+                <PasswordField fx:id="apiKeyField" promptText="sk-…" styleClass="settings-input"/>
+                <Label text="也可通过环境变量 DEEPSEEK_API_KEY 配置（优先级更高）。Key 不会显示、不会写入日志。" styleClass="settings-hint"/>
+            </VBox>
+
+            <VBox spacing="6">
+                <Label text="Model" styleClass="settings-label"/>
+                <ComboBox fx:id="modelField" editable="true" styleClass="settings-input" maxWidth="Infinity"/>
+            </VBox>
+
+            <!-- ===== 界面 ===== -->
+            <Label text="界面" styleClass="settings-section"/>
+
+            <VBox spacing="6">
+                <Label text="文字速度（毫秒/字符，越小越快）" styleClass="settings-label"/>
+                <Slider fx:id="textSpeedSlider" min="10" max="150" blockIncrement="5" styleClass="settings-slider"/>
+                <Label fx:id="textSpeedValue" styleClass="settings-hint"/>
+            </VBox>
+
+            <VBox spacing="6">
+                <Label text="角色缩放比例" styleClass="settings-label"/>
+                <Slider fx:id="scaleSlider" min="0.5" max="1.5" blockIncrement="0.05" styleClass="settings-slider"/>
+                <Label fx:id="scaleValue" styleClass="settings-hint"/>
+            </VBox>
+
+            <VBox spacing="6">
+                <Label text="主题" styleClass="settings-label"/>
+                <ComboBox fx:id="themeField" styleClass="settings-input" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="6">
+                <Label text="背景图片（留空使用默认海洋渐变）" styleClass="settings-label"/>
+                <HBox spacing="8">
+                    <TextField fx:id="backgroundField" promptText="图片路径或 URL"
+                               styleClass="settings-input" HBox.hgrow="ALWAYS"/>
+                    <Button text="浏览…" styleClass="settings-button"
+                            onAction="#onBrowseBackground"/>
+                </HBox>
+            </VBox>
+
+            <!-- ===== 开关 ===== -->
+            <Label text="开关" styleClass="settings-section"/>
+            <CheckBox fx:id="animationCheck" text="角色待机动画" styleClass="settings-check"/>
+            <CheckBox fx:id="autoEmotionCheck" text="自动表情判断" styleClass="settings-check"/>
+            <CheckBox fx:id="bgmCheck" text="背景音乐" styleClass="settings-check"/>
+            <CheckBox fx:id="soundCheck" text="音效" styleClass="settings-check"/>
+
+            <!-- ===== 操作 ===== -->
+            <HBox spacing="10" alignment="CENTER_RIGHT" styleClass="settings-actions">
+                <Button text="取消" styleClass="settings-button,secondary" onAction="#onCancel"/>
+                <Button text="保存" styleClass="settings-button,primary" onAction="#onSave"/>
+            </HBox>
+
+        </VBox>
+    </ScrollPane>
+</VBox>
