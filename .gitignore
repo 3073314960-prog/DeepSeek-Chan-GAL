@@ -1,0 +1,31 @@
+# ==== 敏感信息（绝对不要提交）====
+.env
+*.log
+logs/
+config.local.json
+
+# ==== 本地用户数据 / 聊天记录 ====
+userData/
+data/
+
+# ==== 构建产物 ====
+build/
+out/
+.gradle/
+dist/
+
+# ==== IDE 临时文件 ====
+.idea/
+*.iml
+.vscode/
+*.classpath
+*.project
+.settings/
+
+# ==== 操作系统 ====
+.DS_Store
+Thumbs.db
+
+# ==== Java ====
+hs_err_pid*
+replay_pid*

@@ -1,0 +1,68 @@
+/*
+ * DeepSeek Chan GAL — 开源 JavaFX 桌面 GAL 对话客户端
+ *
+ * 构建脚本使用 Groovy DSL。
+ * - Java 21 (LTS)
+ * - JavaFX 21.0.x
+ * - JUnit 5 用于单元测试
+ */
+plugins {
+    id 'application'
+    id 'java'
+    id 'org.openjfx.javafxplugin' version '0.1.0'
+}
+
+group = 'io.github.deepseekchan'
+version = '0.1.0'
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    // 使用当前稳定的 Java LTS 版本
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+    withSourcesJar()
+}
+
+javafx {
+    version = '21.0.12'
+    modules = ['javafx.controls', 'javafx.fxml', 'javafx.graphics']
+}
+
+application {
+    mainClass = 'io.github.deepseekchan.App'
+    applicationDefaultJvmArgs = ['-Dfile.encoding=UTF-8']
+}
+
+dependencies {
+    // JSON 处理（DeepSeek API 请求/响应、会话持久化）
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.17.2'
+    // java.time（Instant 时间戳）序列化支持
+    implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.17.2'
+
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+    testLogging {
+        events 'passed', 'skipped', 'failed'
+        exceptionFormat 'full'
+    }
+}
+
+// 某些网络环境下，Gradle 对 distributionUrl 的 HEAD 校验会误报失败；
+// 生成 wrapper 时跳过该校验，由实际下载时再验证。
+tasks.named('wrapper') {
+    distributionType = Wrapper.DistributionType.BIN
+    validateDistributionUrl = false
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
